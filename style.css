@@ -11,7 +11,7 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
   margin: 0;
@@ -19,7 +19,7 @@ body {
   color: var(--paper);
   background: radial-gradient(ellipse at top, #12408f 0%, var(--blue-night) 60%) fixed, var(--blue-night);
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img { max-width: 100%; display: block; }
@@ -403,6 +403,8 @@ details p { margin: 12px 0 0; opacity: .9; }
 .check input { width: 20px !important; height: 20px; flex-shrink: 0; margin-top: 2px; accent-color: var(--yellow); }
 .check small { opacity: .7; }
 .promo-row { display: flex; gap: 10px; }
+.promo-row input { min-width: 0; }
+.essai { overflow-x: clip; }
 .promo-row input { text-transform: uppercase; }
 .promo-row .btn { flex-shrink: 0; }
 .promo-msg { min-height: 1.4em; margin: 8px 0 0; font-weight: 600; font-size: .9rem; }
@@ -492,10 +494,24 @@ details p { margin: 12px 0 0; opacity: .9; }
 
 @media (max-width: 560px) {
   section { padding: 56px 16px; }
-  .device { padding: 50px 24px 40px; }
-  .ears::before, .ears::after { width: 90px; height: 140px; border-width: 18px; }
-  .ears::before { left: -50px; }
-  .ears::after { right: -50px; }
+  .device { padding: 44px 16px 36px; margin: 40px 44px 0; }
+  .ears::before, .ears::after { width: 80px; height: 130px; border-width: 16px; top: 30px; }
+  .ears::before { left: -44px; }
+  .ears::after { right: -44px; }
+  .screen { padding: 10px 12px; }
+  .timer { font-size: 1.7rem; }
+  .buttons { gap: 12px; margin: 20px 0; }
+  .buttons button { width: 50px; height: 50px; font-size: 1.2rem; }
+  .buttons button.main { width: 62px; height: 62px; }
+  .kicker { letter-spacing: .08em; font-size: .7rem; }
+  .promo-banner { font-size: .95rem; padding: 10px 12px; }
+  .promo-pct { font-size: 1.6rem; }
+  .nav { padding: 12px 16px; }
+  table { min-width: 0; font-size: .82rem; }
+  th, td { padding: 10px 6px; }
+  th { font-size: .95rem; }
+  .order-card h2 { font-size: 1.8rem; }
+  .bajoule-card { padding: 20px; }
   .sticker { width: 86px; height: 86px; font-size: 1.5rem; right: 0; }
 }
 

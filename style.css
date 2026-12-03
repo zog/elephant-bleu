@@ -399,6 +399,19 @@ details p { margin: 12px 0 0; opacity: .9; }
 }
 @keyframes shrink { 50% { transform: scale(.85); } }
 
+.balocheur .bajoule-card { grid-template-columns: 1fr 260px; }
+.balocheur .rollers { order: 2; }
+.rollers { display: flex; justify-content: center; gap: 16px; }
+.rollers span {
+  width: 110px; height: 110px; border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, #8cc4ff 0 8deg, var(--blue) 8deg 20deg);
+  box-shadow: 0 0 40px rgba(26,115,232,.6), inset 0 0 0 30px rgba(11,61,145,.55);
+  animation: spin 2.4s linear infinite;
+}
+.rollers span:last-child { animation-direction: reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
 /* ---------- Footer & modal ---------- */
 .site-footer {
   text-align: center;
@@ -435,6 +448,9 @@ details p { margin: 12px 0 0; opacity: .9; }
   .prog.featured { transform: none; }
   .bajoule-card { grid-template-columns: 1fr; padding: 24px; }
   .bajoule-ring { width: 160px; height: 160px; }
+  .balocheur .bajoule-card { grid-template-columns: 1fr; }
+  .balocheur .rollers { order: 0; }
+  .rollers span { width: 90px; height: 90px; }
 }
 
 @media (max-width: 560px) {
@@ -447,5 +463,5 @@ details p { margin: 12px 0 0; opacity: .9; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-visual img, .device.shake, .drop.hot, .bajoule-ring { animation: none; }
+  .hero-visual img, .device.shake, .drop.hot, .bajoule-ring, .rollers span { animation: none; }
 }

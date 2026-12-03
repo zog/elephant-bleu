@@ -154,6 +154,7 @@
   // ---------- Pricing: Bajoule + promo code ----------
   const BASE_PRICE = 69;
   const BAJOULE_PRICE = 9.9;
+  const BALOCHEUR_PRICE = 14.9;
   const PROMO_CODE = 'ARRUANAIS';
   const PROMO_RATE = 0.2;
   const euros = (n) => n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
@@ -162,7 +163,9 @@
 
   function updateTotal() {
     const qty = Math.max(1, Number($('qty').value) || 1);
-    const unit = BASE_PRICE + ($('bajoule').checked ? BAJOULE_PRICE : 0);
+    const unit = BASE_PRICE
+      + ($('bajoule').checked ? BAJOULE_PRICE : 0)
+      + ($('balocheur').checked ? BALOCHEUR_PRICE : 0);
     const total = unit * qty * (promoApplied ? 1 - PROMO_RATE : 1);
     $('total').textContent = euros(total);
   }
@@ -182,12 +185,14 @@
   });
   $('qty').addEventListener('input', updateTotal);
   $('bajoule').addEventListener('change', updateTotal);
+  $('balocheur').addEventListener('change', updateTotal);
 
   $('btn-buy').addEventListener('click', () => {
     const qty = Number($('qty').value) || 1;
     let text = pick(excuses)(pick(cities));
     if (qty > 1) text += ` Et ${qty} unités ? Vous êtes combien chez vous ?`;
     if ($('bajoule').checked) text += ' Le Bajoule, lui, est en stock : très peu de clients l\'admettent.';
+    if ($('balocheur').checked) text += ' Le Balocheur est en réassort : nos testeurs ont demandé une pause.';
     modalText.textContent = text;
     modal.hidden = false;
     $('modal-close').focus();
